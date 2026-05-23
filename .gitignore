@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Rust build artifacts
+src-tauri/target/
+
+# Generated schemas
+src-tauri/gen/
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# OpenClaude local settings
+.openclaude/

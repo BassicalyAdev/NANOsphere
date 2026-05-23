@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NANOsphere [BETA V0.1]</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- CRT Scanline Overlay -->
+  <div class="crt-overlay"></div>
+
+  <!-- Boot Screen -->
+  <div id="boot-screen" class="boot-screen">
+    <div class="boot-content">
+      <div class="boot-logo">
+        <pre class="ascii-art">
+ ███╗   ██╗ █████╗ ███╗   ██╗ ██████╗
+ ████╗  ██║██╔══██╗████╗  ██║██╔═══██╗
+ ██╔██╗ ██║███████║██╔██╗ ██║██║   ██║
+ ██║╚██╗██║██╔══██║██║╚██╗██║██║   ██║
+ ██║ ╚████║██║  ██║██║ ╚████║╚██████╔╝
+ ╚═╝  ╚═══╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝
+        SPHERE [BETA V0.1]
+        </pre>
+      </div>
+      <div id="boot-log" class="boot-log"></div>
+      <div class="boot-progress">
+        <div id="boot-progress-bar" class="boot-progress-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main App -->
+  <div id="app" class="app hidden">
+    <!-- Custom Title Bar -->
+    <div class="titlebar" data-tauri-drag-region>
+      <div class="titlebar-title">
+        <span class="titlebar-icon">&#9670;</span>
+        <span>NANOsphere</span>
+        <span class="titlebar-version">[BETA V0.1]</span>
+      </div>
+      <div class="titlebar-controls">
+        <button class="titlebar-btn" id="btn-minimize" title="Minimize">&#9472;</button>
+        <button class="titlebar-btn" id="btn-maximize" title="Maximize">&#9633;</button>
+        <button class="titlebar-btn titlebar-close" id="btn-close" title="Close">&times;</button>
+      </div>
+    </div>
+
+    <!-- Layout -->
+    <div class="layout">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <!-- Profile Selector -->
+        <div class="sidebar-section">
+          <div class="section-label">PROFILE</div>
+          <div class="profile-list">
+            <button class="profile-btn" data-profile="ECO">
+              <span class="profile-indicator eco"></span>
+              <span class="profile-name">ECO</span>
+              <span class="profile-desc">Low power &middot; Brief</span>
+            </button>
+            <button class="profile-btn active" data-profile="TURBO">
+              <span class="profile-indicator turbo"></span>
+              <span class="profile-name">TURBO</span>
+              <span class="profile-desc">Performance &middot; Deep</span>
+            </button>
+            <button class="profile-btn" data-profile="ABSOLUTE">
+              <span class="profile-indicator absolute"></span>
+              <span class="profile-name">ABSOLUTE</span>
+              <span class="profile-desc">Chaos &middot; Raw</span>
+            </button>
+            <button class="profile-btn" data-profile="MATRIX">
+              <span class="profile-indicator matrix"></span>
+              <span class="profile-name">MATRIX</span>
+              <span class="profile-desc">Dev &middot; Hardware</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mode Toggle -->
+        <div class="sidebar-section">
+          <div class="section-label">MODE</div>
+          <div class="mode-toggle">
+            <button class="mode-btn active" data-mode="CHAT">CHAT</button>
+            <button class="mode-btn" data-mode="TALK">TALK</button>
+          </div>
+        </div>
+
+        <!-- Config Display -->
+        <div class="sidebar-section">
+          <div class="section-label">CONFIG</div>
+          <div class="config-display" id="config-display">
+            <div class="config-row"><span>Context</span><span id="cfg-ctx">4096</span></div>
+            <div class="config-row"><span>Cache</span><span id="cfg-cache">q8_0</span></div>
+            <div class="config-row"><span>Experts</span><span id="cfg-experts">4</span></div>
+            <div class="config-row"><span>FlashAttn</span><span id="cfg-flash">ON</span></div>
+            <div class="config-row"><span>Temp</span><span id="cfg-temp">0.7</span></div>
+          </div>
+        </div>
+
+        <!-- Session Stats -->
+        <div class="sidebar-section">
+          <div class="section-label">SESSION</div>
+          <div class="stats-display" id="stats-display">
+            <div class="stat-row"><span>Messages</span><span id="stat-msgs">0</span></div>
+            <div class="stat-row"><span>Tokens</span><span id="stat-tokens">0</span></div>
+            <div class="stat-row"><span>Throughput</span><span id="stat-tps">0.0 tok/s</span></div>
+            <div class="stat-row"><span>RAM Cache</span><span id="stat-ram">128 MB</span></div>
+            <div class="stat-row"><span>Uptime</span><span id="stat-uptime">00:00:00</span></div>
+          </div>
+        </div>
+
+        <!-- Robot Face -->
+        <div class="sidebar-section">
+          <div class="section-label">ROBOT</div>
+          <div class="robot-face" id="robot-face" aria-live="polite">
+            <div class="robot-eyes">
+              <span id="face-eye-left">•</span>
+              <span id="face-eye-right">•</span>
+            </div>
+            <div class="robot-mouth" id="face-mouth">Smile</div>
+            <pre class="robot-face-json" id="face-json">{"Eyes":"Watch","Mouth":"Smile"}</pre>
+          </div>
+        </div>
+
+        <!-- Clear Button -->
+        <div class="sidebar-section">
+          <button class="clear-btn" id="btn-clear">CLEAR SESSION</button>
+        </div>
+      </aside>
+
+      <!-- Chat Area -->
+      <main class="chat-area">
+        <div class="chat-messages" id="chat-messages">
+          <div class="system-message">
+            <div class="msg-header">SYSTEM</div>
+            <div class="msg-content">NANOsphere [BETA V0.1] initialized. Simulation mode active. No model loaded.</div>
+          </div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="input-area">
+          <div class="input-wrapper">
+            <textarea id="chat-input" placeholder="Enter prompt..." rows="1"></textarea>
+            <button id="btn-send" class="send-btn">&#9654;</button>
+          </div>
+          <div class="input-hint">Enter to send &middot; Shift+Enter for newline</div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
